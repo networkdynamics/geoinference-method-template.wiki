@@ -99,5 +99,19 @@ Jakarta is a baseline method that geolocates everyone in Jakarta, Indonesia (the
 		pickle.dump(model, open(model_dir, "wb"))
 		return model
 
+        
+
+        mention_network = dataset.bi_mention_network()
+
+        # For each of the users that we have in the network, see if we can
+        # associate that user with a home location.
+        all_users = set(mention_network.nodes_iter())
+        for user_id, home_loc in dataset.user_home_location_iter():           
+            if not user_id in all_users:
+                continue
+            self.user_to_home_loc[user_id] = home_loc
+
+
+
 present a simple example that looks at a user’s location field for NYC
 present a simple example that uses the dataset.home_location_iter() and the mention_nethwork() method to infer location from an individual’s neighbors
